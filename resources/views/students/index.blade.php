@@ -48,9 +48,25 @@
             <tbody>
     @forelse ($students as $student)
         <tr>
-            <td>
-                <strong>{{ $student->name }}</strong>
-                <div class="text-muted">{{ $student->education }}</div>
+            <td class="name-cell">
+                <div class="avatar-name">
+                    @if ($student->avatar)
+                        <img src="{{ asset('storage/' . $student->avatar) }}" alt="Avatar {{ $student->name }}" class="avatar-sm">
+                    @else
+                        @php
+                            $initials = collect(explode(' ', $student->name))
+                                ->filter()
+                                ->map(fn($part) => strtoupper(substr($part, 0, 1)))
+                                ->take(2)
+                                ->implode('');
+                        @endphp
+                        <span class="avatar-fallback">{{ $initials }}</span>
+                    @endif
+                    <div>
+                        <strong>{{ $student->name }}</strong>
+                        <div class="text-muted">{{ $student->education }}</div>
+                    </div>
+                </div>
             </td>
             <td>
                 <div>{{ $student->email }}</div>

@@ -46,9 +46,25 @@
             <tbody>
     <?php $__empty_1 = true; $__currentLoopData = $students; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $student): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
         <tr>
-            <td>
-                <strong><?php echo e($student->name); ?></strong>
-                <div class="text-muted"><?php echo e($student->education); ?></div>
+            <td class="name-cell">
+                <div class="avatar-name">
+                    <?php if($student->avatar): ?>
+                        <img src="<?php echo e(asset('storage/' . $student->avatar)); ?>" alt="Avatar <?php echo e($student->name); ?>" class="avatar-sm">
+                    <?php else: ?>
+                        <?php
+                            $initials = collect(explode(' ', $student->name))
+                                ->filter()
+                                ->map(fn($part) => strtoupper(substr($part, 0, 1)))
+                                ->take(2)
+                                ->implode('');
+                        ?>
+                        <span class="avatar-fallback"><?php echo e($initials); ?></span>
+                    <?php endif; ?>
+                    <div>
+                        <strong><?php echo e($student->name); ?></strong>
+                        <div class="text-muted"><?php echo e($student->education); ?></div>
+                    </div>
+                </div>
             </td>
             <td>
                 <div><?php echo e($student->email); ?></div>

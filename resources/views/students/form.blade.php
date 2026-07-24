@@ -15,6 +15,18 @@
         @error('phone') <div class="error">{{ $message }}</div> @enderror
     </label>
     <label>
+        Avatar
+        <div class="avatar-input-wrapper">
+            @if ($student->avatar)
+                <img id="avatarPreview" src="{{ asset('storage/' . $student->avatar) }}" alt="Avatar {{ $student->name }}" class="avatar-preview">
+            @else
+                <span id="avatarPreview" class="avatar-fallback">Pilih</span>
+            @endif
+        </div>
+        <input type="file" name="avatar" accept="image/*">
+        @error('avatar') <div class="error">{{ $message }}</div> @enderror
+    </label>
+    <label>
         Pendidikan
         <input type="text" name="education" value="{{ old('education', $student->education) }}" required>
         @error('education') <div class="error">{{ $message }}</div> @enderror
@@ -53,3 +65,36 @@
     <button class="button" type="submit">Simpan</button>
     <a class="button secondary" href="{{ route('peserta.index') }}">Kembali</a>
 </div>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const avatarInput = document.querySelector('input[name="avatar"]');
+        const avatarPreview = document.getElementById('avatarPreview');
+
+        if (!avatarInput || !avatarPreview) {
+            return;
+        }
+
+        avatarInput.addEventListener('change', function () {
+            const file = this.files[0];
+            if (!file) {
+                if (avatarPreview.tagName.toLowerCase() === 'img') {
+                    avatarPreview.style.display = 'inline-block';
+                }
+                return;
+            }
+
+            const objectUrl = URL.createObjectURL(file);
+            if (avatarPreview.tagName.toLowerCase() === 'img') {
+                avatarPreview.src = objectUrl;
+                avatarPreview.style.display = 'inline-block';
+            } else {
+                const img = document.createElement('img');
+                img.id = 'avatarPreview';
+                img.src = objectUrl;
+                img.alt = 'Preview Avatar';
+                img.className = 'avatar-preview';
+                avatarPreview.replaceWith(img);
+            }
+        });
+    });
+</script>

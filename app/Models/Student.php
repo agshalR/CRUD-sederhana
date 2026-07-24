@@ -19,6 +19,7 @@ class Student extends Model
         'status',
         'score',
         'test_date',
+        'avatar',
     ];
 
     protected $casts = [

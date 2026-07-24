@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [PageController::class, 'home'])->name('home');
 Route::get('/tentang', [PageController::class, 'about'])->name('about');
 Route::get('/kontak', [PageController::class, 'contact'])->name('contact');
+Route::get('/jadwal', [StudentController::class, 'schedule'])->name('jadwal');
 
 Route::get('peserta/export', [StudentController::class, 'export'])->name('peserta.export');
 

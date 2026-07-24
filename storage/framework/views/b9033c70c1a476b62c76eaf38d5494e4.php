@@ -6,6 +6,11 @@
         <h2><?php echo e($student->name); ?></h2>
         <p>Detail lengkap peserta yang terdaftar untuk uji kompetensi.</p>
     </div>
+    <?php if($student->avatar): ?>
+        <div class="meta-avatar">
+            <img src="<?php echo e(asset('storage/' . $student->avatar)); ?>" alt="Avatar <?php echo e($student->name); ?>">
+        </div>
+    <?php endif; ?>
     <div class="actions actions-end">
         <a class="button secondary" href="<?php echo e(route('peserta.index')); ?>">Kembali</a>
     </div>

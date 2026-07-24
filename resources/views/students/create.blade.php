@@ -5,7 +5,7 @@
 @section('content')
 <section class="panel">
     <h2>Form Pendaftaran Peserta</h2>
-    <form method="post" action="{{ route('peserta.store') }}">
+    <form method="post" action="{{ route('peserta.store') }}" enctype="multipart/form-data">
         @csrf
         @include('students.form')
     </form>

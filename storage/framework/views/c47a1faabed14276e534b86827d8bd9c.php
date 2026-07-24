@@ -36,6 +36,25 @@ endif;
 unset($__errorArgs, $__bag); ?>
     </label>
     <label>
+        Avatar
+        <div class="avatar-input-wrapper">
+            <?php if($student->avatar): ?>
+                <img id="avatarPreview" src="<?php echo e(asset('storage/' . $student->avatar)); ?>" alt="Avatar <?php echo e($student->name); ?>" class="avatar-preview">
+            <?php else: ?>
+                <span id="avatarPreview" class="avatar-fallback">Pilih</span>
+            <?php endif; ?>
+        </div>
+        <input type="file" name="avatar" accept="image/*">
+        <?php $__errorArgs = ['avatar'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?> <div class="error"><?php echo e($message); ?></div> <?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>
+    </label>
+    <label>
         Pendidikan
         <input type="text" name="education" value="<?php echo e(old('education', $student->education)); ?>" required>
         <?php $__errorArgs = ['education'];
@@ -116,4 +135,37 @@ unset($__errorArgs, $__bag); ?>
     <button class="button" type="submit">Simpan</button>
     <a class="button secondary" href="<?php echo e(route('peserta.index')); ?>">Kembali</a>
 </div>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const avatarInput = document.querySelector('input[name="avatar"]');
+        const avatarPreview = document.getElementById('avatarPreview');
+
+        if (!avatarInput || !avatarPreview) {
+            return;
+        }
+
+        avatarInput.addEventListener('change', function () {
+            const file = this.files[0];
+            if (!file) {
+                if (avatarPreview.tagName.toLowerCase() === 'img') {
+                    avatarPreview.style.display = 'inline-block';
+                }
+                return;
+            }
+
+            const objectUrl = URL.createObjectURL(file);
+            if (avatarPreview.tagName.toLowerCase() === 'img') {
+                avatarPreview.src = objectUrl;
+                avatarPreview.style.display = 'inline-block';
+            } else {
+                const img = document.createElement('img');
+                img.id = 'avatarPreview';
+                img.src = objectUrl;
+                img.alt = 'Preview Avatar';
+                img.className = 'avatar-preview';
+                avatarPreview.replaceWith(img);
+            }
+        });
+    });
+</script>
 <?php /**PATH D:\bnsp\junior-programmer-app\resources\views/students/form.blade.php ENDPATH**/ ?>

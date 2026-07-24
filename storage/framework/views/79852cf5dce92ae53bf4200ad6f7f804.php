@@ -17,7 +17,6 @@
     <ul class="feature-list">
         <li>PHP 8.2 dengan Laravel 11 sebagai framework aplikasi.</li>
         <li>Database MySQL untuk menyimpan data peserta dan hasil uji.</li>
-        <li>Template Blade dan UI sederhana yang cepat diakses.</li>
         <li>Fungsi ekspor PDF melalui DomPDF untuk laporan dan cetak sertifikat.</li>
     </ul>
 </section>

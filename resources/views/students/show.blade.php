@@ -8,6 +8,11 @@
         <h2>{{ $student->name }}</h2>
         <p>Detail lengkap peserta yang terdaftar untuk uji kompetensi.</p>
     </div>
+    @if ($student->avatar)
+        <div class="meta-avatar">
+            <img src="{{ asset('storage/' . $student->avatar) }}" alt="Avatar {{ $student->name }}">
+        </div>
+    @endif
     <div class="actions actions-end">
         <a class="button secondary" href="{{ route('peserta.index') }}">Kembali</a>
     </div>

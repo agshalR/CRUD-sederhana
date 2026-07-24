@@ -50,6 +50,13 @@
         .status-tested { background: #fef3c7; color: #ca8a04; }
         .status-passed { background: #d1fae5; color: #15803d; }
         .status-failed { background: #fee2e2; color: #b91c1c; }
+        .avatar-name { display: flex; align-items: center; gap: 0.75rem; }
+        .avatar-sm, .avatar-fallback { width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 0.9rem; font-weight: 700; color: #fff; background: #93c5fd; }
+        .avatar-sm { object-fit: cover; }
+        .avatar-fallback { background: linear-gradient(135deg, #2563eb, #3b82f6); }
+        .avatar-preview-wrapper { margin-bottom: 0.75rem; }
+        .avatar-preview { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 1px solid #cbd5e1; }
+        .avatar-input-wrapper { display: inline-flex; align-items: center; justify-content: center; }
         .text-muted { color: #64748b; font-size: 0.95rem; }
         .section-title { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
         .section-title h2 { margin: 0; font-size: 1.75rem; }
@@ -114,6 +121,7 @@
         <nav>
             <a href="<?php echo e(route('home')); ?>">Beranda</a>
             <a href="<?php echo e(route('peserta.index')); ?>">Peserta</a>
+            <a href="<?php echo e(route('jadwal')); ?>">Jadwal Ujian</a>
             <a href="<?php echo e(route('peserta.create')); ?>">Pendaftaran</a>
             <a href="<?php echo e(route('about')); ?>">Tentang</a>
             <a href="<?php echo e(route('contact')); ?>">Kontak</a>
